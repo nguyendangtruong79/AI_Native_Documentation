@@ -169,6 +169,7 @@ Mỗi module gồm 7 mục cố định:
 
 ### Module I — Nền tảng triển khai, Runtime & Compliance
 - **Thời lượng:** Tuần 9–10 (~22h)
+- **Chuẩn bị trước (làm từ Tuần 7–8, khoảng 1–2h):** mở tài khoản 1 nền tảng cloud, bật quyền dùng model Claude, kiểm tra quota và free credits. Việc duyệt quyền và quota có thể mất vài ngày, đừng để đến Tuần 9 mới làm.
 - **Domain:** CCDV-P D2 (fallback đa nền tảng/đa region, gateway), D1 (agent runtime) · CCAR-P D1 (chọn nơi chạy Claude và runtime), D5 (compliance)
 - **Kiến thức nền bổ sung:**
   - IAM cơ bản trên 1 cloud (AWS hoặc GCP hoặc Azure).
@@ -184,7 +185,7 @@ Mỗi module gồm 7 mục cố định:
     - Chạy cùng một workload của Capstone trên Anthropic API và trên **1 nền tảng cloud** (Bedrock, Vertex hoặc Foundry; ưu tiên free credits) qua `LLMClient`.
     - Lập **bảng khác biệt**: tính năng có sẵn, model ID, quota, cách xác thực, cách xử lý dữ liệu.
     - Chuyển 1 worker sang **Claude Managed Agents**; so sánh với bản Agent SDK tự host theo latency, session state, sandboxing, và ai giữ dữ liệu.
-    - Thêm **fallback đa nền tảng/đa region** và một **LLM gateway** đơn giản: routing, rate limit, logging tập trung, ẩn API key khỏi client.
+    - Thêm **fallback đa nền tảng/đa region**.
   - **Tuần 10 — Compliance & Tenant Isolation:**
     - Lập **ma trận nghĩa vụ → control**: data residency, ZDR, PII redaction, audit logging, tenant isolation.
     - Cài **tenant isolation** cho Capstone:
@@ -193,6 +194,18 @@ Mỗi module gồm 7 mục cố định:
       - Cache key tách riêng cho từng tenant.
       - Quota và budget tách riêng cho từng tenant.
     - Viết test cố đọc chéo dữ liệu giữa các tenant.
+    - Dựng một **LLM gateway** đơn giản: routing, rate limit, logging tập trung, ẩn API key khỏi client.
+
+  | Task ID | Việc | Ước tính | Done khi |
+  | :--- | :--- | :---: | :--- |
+  | **P5-I-W9-T1** | Chạy workload trên 2 nền tảng + lập bảng khác biệt | 3h | Có `I-platform-matrix.md` kèm số liệu |
+  | **P5-I-W9-T2** | Chuyển 1 worker sang Managed Agents + so sánh với bản tự host | 3h | Bảng so sánh latency / session / sandbox / ai giữ dữ liệu |
+  | **P5-I-W9-T3** | Fallback đa nền tảng/đa region + test tắt nền tảng chính | 3h | Chuyển sang nền tảng phụ trong ≤ 30s |
+  | **P5-I-W9-T4** | Viết 2 ADR chọn nơi chạy và runtime | 2h | ADR cho kịch bản startup và kịch bản ngân hàng |
+  | **P5-I-W10-T1** | Ma trận nghĩa vụ → control | 2h | Mỗi nghĩa vụ có control, cách kiểm chứng, người sở hữu |
+  | **P5-I-W10-T2** | Tenant isolation: `tenant_id`, filter retrieval, cache key, quota | 3h | Các truy vấn đều có ràng buộc tenant |
+  | **P5-I-W10-T3** | Test rò rỉ giữa các tenant (API, retrieval, cache, log) | 2h | 0 trường hợp rò rỉ |
+  | **P5-I-W10-T4** | LLM gateway đơn giản | 3h | Client không còn giữ API key; log được tập trung |
 - **Done khi (Evidence):**
   - [ ] `evidence/I-platform-matrix.md`: bảng khác biệt giữa 2 nền tảng, kèm số liệu chạy thật.
   - [ ] Test: tắt nền tảng chính → hệ thống chuyển sang nền tảng/region phụ trong ≤ 30s; người dùng thấy error rate < 5% trong lúc chuyển.

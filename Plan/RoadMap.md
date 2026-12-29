@@ -173,6 +173,18 @@ Chi tiết xem [Phase 1 — Cách dùng tài liệu này](./Phase1_Foundations_a
 - Phase 5 mở rộng thành ngân hàng ≥ 210 câu cho cấp Professional.
 - **Không dùng "đề dump"**: vừa vi phạm quy định thi, vừa thường sai.
 
+### 6.4 Quy tắc chia task & Task ID
+- **Kích thước tối đa của một task trong Plan:**
+  - Full-time (Phase 1–4): **≤ nửa ngày** (khoảng 4h).
+  - Part-time (Phase 5–6): **≤ một buổi** (khoảng 3h).
+  - Mỗi task có **đúng 1 đầu ra kiểm chứng được**.
+- **Chia nhỏ hơn mức này là việc của người học**, làm vào đầu mỗi ngày bằng skill `plan-implementation`. Đây chính là bước *Decompose* của S-D-O-V-R. Plan không chia sẵn tới từng giờ.
+- **Task ID:**
+  - Phase 1–4: `P{phase}-D{ngày}-T{số}`, ví dụ `P2-D18-T3`.
+  - Phase 5: `P5-{module}-W{tuần}-T{số}`, ví dụ `P5-I-W9-T2`.
+- **Giờ ước tính** ghi trong Plan dành cho người mới có AI hỗ trợ. Ghi **giờ thực tế** vào `Progress_Log.md` để học cách ước lượng.
+- **Khi giờ thực tế vượt 150% ước tính:** dừng lại, ghi nguyên nhân, áp dụng quy tắc khi bị trễ (mục 6.1), và báo mentor.
+
 ---
 
 ## 7. Cấu trúc Repository Portfolio
