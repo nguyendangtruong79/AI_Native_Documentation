@@ -172,12 +172,20 @@
   - Tab **Interactive Quiz**.
 - **Đóng gói (mới):** Dockerfile cho backend + `docker compose` chạy cả hệ thống bằng 1 lệnh. Tài liệu: [Docker — Get started](https://docs.docker.com/get-started/).
 
-| Ngày | Việc | Done khi |
-| :--- | :--- | :--- |
-| **18** | Spec (`Doc/Phase2/project2-spec.md`) + Backend RAG/Tools/2 chế độ + Tests | [ ] Spec có Acceptance Criteria đo được · [ ] pytest pass · [ ] CI xanh |
-| **19** | Frontend Streaming UI + Sources + Quiz | [ ] `tsc --noEmit` không lỗi · [ ] UI xử lý đủ 3 trạng thái Loading / Error / Stop |
-| **20 (sáng)** | Đo đạc + Docker | [ ] `docker compose up` chạy được · [ ] bảng so sánh `rag` và `agentic` (đúng/sai trên 20 câu, latency, token cost) |
-| **20 (chiều)** | System Design Doc + Demo với Mentor | [ ] Đạt Rubric Demo (≥ 7/10) |
+| Task ID | Việc | Ước tính | Done khi |
+| :--- | :--- | :---: | :--- |
+| **P2-D18-T1** | Viết spec (`Doc/Phase2/project2-spec.md`); dùng bảng chỉ tiêu bên dưới làm Acceptance Criteria | 1.5h | Spec đủ 6 phần; mỗi chỉ tiêu có cách đo |
+| **P2-D18-T2** | Endpoint re-index + endpoint chat (chế độ `rag`) stream qua SSE, trả Sources có cấu trúc | 3h | Gọi bằng `curl` thấy token stream và danh sách Sources ở cuối |
+| **P2-D18-T3** | Tích hợp tools (tiến độ, quiz) vào chat | 1.5h | Câu hỏi về tiến độ gọi đúng tool |
+| **P2-D18-T4** | Tests cho chunker, retriever, an toàn của tool, API schema + CI | 2h | pytest pass, CI xanh |
+| **P2-D19-T1** | Chế độ `agentic` + công tắc cấu hình `rag`/`agentic` | 2h | Cùng câu hỏi chạy được ở cả 2 chế độ |
+| **P2-D19-T2** | Giao diện chat: stream Markdown + nút Stop | 2.5h | `tsc --noEmit` không lỗi; Stop hủy được request |
+| **P2-D19-T3** | Khung Sources (bấm xem đoạn trích) + trạng thái tool | 1.5h | Bấm vào nguồn thấy đúng đoạn trích |
+| **P2-D19-T4** | Tab Interactive Quiz render từ structured output | 2h | Quiz chấm điểm được; output sai schema không làm crash UI |
+| **P2-D20-T1** | Dockerfile + `docker compose` | 2h | `docker compose up` chạy được cả hệ thống |
+| **P2-D20-T2** | Đo bảng chỉ tiêu + so sánh `rag` và `agentic` (đúng/sai trên 20 câu, latency, token cost) | 2h | Bảng số liệu nằm trong `Doc/Phase2/` |
+| **P2-D20-T3** | System Design Doc | 1.5h | Có sơ đồ, các quyết định chính và số liệu |
+| **P2-D20-T4** | Demo với Mentor (phần thời gian còn lại dùng làm dự phòng) | 1h | Đạt Rubric Demo (≥ 7/10) |
 
 **Chỉ tiêu nghiệm thu Project 2:**
 

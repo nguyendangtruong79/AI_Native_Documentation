@@ -64,9 +64,14 @@
     - Tiêu chí đánh đổi khi chọn: latency, tính năng có sẵn, nơi host, cách giữ session state, sandboxing, và **ai giữ dữ liệu**.
     - **Quản lý context:** compaction, context editing (gỡ tool result cũ), memory dạng file.
     - **Tool catalog lớn:** vì sao 50+ tool làm giảm độ chính xác; xử lý bằng tool search, nạp tool theo nhu cầu, hoặc gom nhóm tool.
-  - **Orchestrate:**
-    - Viết lại Parallel Reviewer bằng Agent SDK với 3 subagents, rồi so sánh với bản tự viết.
-    - **Chạy thử Claude Managed Agents** với 1 worker (ví dụ Security worker), rồi so sánh với bản Agent SDK tự host.
+  - **Orchestrate:** viết lại Parallel Reviewer bằng Agent SDK với 3 subagents, rồi so sánh với bản tự viết.
+
+  | Task ID | Việc | Ước tính | Done khi |
+  | :--- | :--- | :---: | :--- |
+  | **P3-D22-T1** | Đọc tài liệu Agent SDK, subagents, context editing | 1.5h | Ghi chú 1 trang vào `Doc/Phase3/` |
+  | **P3-D22-T2** | Viết lại Parallel Reviewer bằng SDK với 3 subagents | 3h | Chạy được trên 5 diff |
+  | **P3-D22-T3** | Chạy tác vụ dài (review 20 file) có quản lý context | 2h | Log cho thấy không bị vượt context |
+  | **P3-D22-T4** | Bảng so sánh (tự viết vs SDK) + bảng chọn runtime | 1.5h | 2 bảng nằm trong `Doc/Phase3/` |
 - **Done khi:**
   - [ ] Bảng so sánh bản tự viết và bản SDK theo: số dòng code, chất lượng kết quả trên cùng 5 diff, token cost, khả năng quan sát.
   - [ ] Một tác vụ dài (review 20 file) chạy hết mà không vượt context, nhờ subagents hoặc context editing (có log chứng minh).
@@ -74,6 +79,7 @@
 - **Tự kiểm tra:**
   1. Vì sao subagent giúp giữ context của agent chính "sạch"?
   2. Agent có 60 tool và hay chọn sai tool. Kể 2 cách xử lý.
+- **⭐ Mở rộng:** chạy thử **Claude Managed Agents** với 1 worker (ví dụ Security worker) và so sánh với bản Agent SDK tự host. Phần này được thực hành bắt buộc ở Phase 5, Module I.
 
 ### Ngày 23: State, HITL & Durable Execution
 - **Mục tiêu:** Agent dừng được để chờ người duyệt, và chạy tiếp được sau khi bị dừng đột ngột.
@@ -88,6 +94,14 @@
   - **Durable test:** kill process giữa chừng → khởi động lại → agent chạy tiếp đúng bước. Thử chạy tiếp bằng **model khác**.
   - **Idempotency:** mọi tool có tác động thật (ghi file, `append_progress_entry`, gọi API ngoài) đều nhận một `idempotency_key`. Nhờ đó, retry hay chạy tiếp sau khi bị dừng **không tạo bản ghi trùng**.
   - Ghi lại vào `Doc/Phase3/agent-state-and-hitl.md`.
+
+  | Task ID | Việc | Ước tính | Done khi |
+  | :--- | :--- | :---: | :--- |
+  | **P3-D23-T1** | State machine + các chuyển trạng thái + test | 2.5h | Test bao phủ mọi chuyển trạng thái hợp lệ và không hợp lệ |
+  | **P3-D23-T2** | Lưu checkpoint vào SQLite + test kill-and-resume (kèm đổi model) | 2h | 5/5 lần chạy tiếp thành công |
+  | **P3-D23-T3** | Cổng HITL theo mức rủi ro của tool | 1.5h | Test: 0 tool ghi chạy mà không qua `WAITING_APPROVAL` |
+  | **P3-D23-T4** | `idempotency_key` cho các tool ghi + test chống ghi trùng | 1.5h | Gọi lặp 3 lần chỉ tạo 1 bản ghi |
+  | **P3-D23-T5** | Viết tài liệu thiết kế | 0.5h | Có file `agent-state-and-hitl.md` |
 - **Done khi:**
   - [ ] Test tự động: mọi tool ghi **luôn** dừng ở `WAITING_APPROVAL` (0 ngoại lệ).
   - [ ] Kill-and-resume chạy 5 lần thì thành công 5/5; chạy tiếp được khi đổi model.
@@ -161,17 +175,24 @@
   - **Headless trong CI:** workflow GitHub Actions dùng `claude -p` để review PR. Agent chỉ được đọc và comment; có giới hạn bước, giới hạn budget, và escalate khi không chắc.
   - **Cấu hình cho team:**
     - `settings.json` dùng chung (permissions, hooks) và MCP allowlist.
-    - Đóng gói skills, hooks, subagents, commands và cấu hình MCP thành một **plugin** của Claude Code, phân phối qua **plugin marketplace** nội bộ (một repo Git). Tham khảo trang *Plugins* trong Claude Code Docs.
     - Quyết định cái gì **ép tập trung** (managed settings) và cái gì để team tự chọn.
-  - **Toolkit 8 skills:**
+  - **Toolkit 8 skills.** Không dồn hết vào hôm nay. 4 skill mới (`sync-api-contract`, `generate-tests`, `scan-security`, `update-docs`) được viết dần vào 30 phút *Skill-Up* cuối mỗi ngày từ Ngày 22 đến Ngày 26. Hôm nay chỉ viết `review-pr`, `incident-postmortem` và rà lại cả bộ:
     - Nâng cấp: `write-spec`, `audit-diff`
     - Mới: `sync-api-contract`, `scan-security`, `generate-tests`, `update-docs`, `review-pr` (shadow mode), `incident-postmortem`
   - Cập nhật `skills/README.md`.
+
+  | Task ID | Việc | Ước tính | Done khi |
+  | :--- | :--- | :---: | :--- |
+  | **P3-D27-T1** | Chạy 3 agent song song trên 3 worktree + merge | 2.5h | Tests pass sau khi merge; ghi lại các conflict |
+  | **P3-D27-T2** | Agent review chạy headless trong GitHub Actions, có giới hạn bước/budget | 2.5h | PR thử nhận được comment; agent không có quyền push |
+  | **P3-D27-T3** | `settings.json` dùng chung + MCP allowlist | 1h | Clone repo mới thì tự áp dụng settings |
+  | **P3-D27-T4** | Viết `review-pr`, `incident-postmortem` + rà cả 8 skills | 2h | 8 skills đều có ví dụ sử dụng |
+
+- **⭐ Mở rộng:** đóng gói toolkit thành **plugin** của Claude Code, phân phối qua **plugin marketplace** nội bộ (một repo Git). Tham khảo trang *Plugins* trong Claude Code Docs. Phần này được thực hành bắt buộc ở Phase 5, Module F.
 - **Done khi:**
   - [ ] 3 worktree merge xong; tests pass sau khi merge.
   - [ ] Mở 1 PR thử → agent trong CI comment review; agent **không** có quyền push hoặc merge.
   - [ ] Đủ 8 skills; mỗi skill có ví dụ sử dụng.
-  - [ ] Toolkit được đóng gói thành 1 plugin, cài được từ marketplace nội bộ.
 - **Tự kiểm tra:**
   1. Agent chạy trong CI không có người trông, rồi bị prompt injection qua nội dung PR. Giới hạn quyền thế nào?
   2. Làm sao tránh 2 agent cùng sửa một file khi chạy song song?

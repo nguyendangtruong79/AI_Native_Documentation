@@ -23,6 +23,8 @@ Mỗi ngày học có các mục cố định:
 
 **Nhịp ngày Full-Time (~8h):** 2h học tài liệu · 4h thực hành · 1h viết `Doc/` & `skills/` · 30' Exam Drill · 30' cập nhật `Progress_Log.md` + commit.
 
+**Chia task:** Các ngày project và các ngày nặng có sẵn bảng task (Task ID · giờ ước tính · Done khi). Các ngày còn lại, đầu ngày bạn tự chia task bằng skill `plan-implementation`, theo quy tắc ở [RoadMap — mục 6.4](./RoadMap.md#64-quy-tắc-chia-task--task-id).
+
 > [!TIP]
 > Mọi câu **Tự kiểm tra** đều được chép vào `Doc/Phase1/question-bank.md` kèm câu trả lời của bạn. Đây là ngân hàng câu hỏi bạn sẽ dùng để ôn thi Foundations ở Phase 4.
 
@@ -201,11 +203,20 @@ Mỗi ngày học có các mục cố định:
   - Có đủ 3 trạng thái Loading / Empty / Error; TS strict.
 - **CI (mới):** GitHub Actions chạy `pytest` + `tsc --noEmit` mỗi lần push. Tài liệu: [GitHub Actions docs](https://docs.github.com/en/actions).
 
-| Ngày | Việc | Done khi |
-| :--- | :--- | :--- |
-| **7** | Chốt API Contract + DB schema → backend + tests | [ ] ≥ 10 pytest pass (happy path + edge cases) · [ ] chạy được bằng `uv run` |
-| **8** | Frontend TS kết nối backend + kiểm thử user flows | [ ] `tsc --noEmit` không lỗi · [ ] 5 user flows trong spec chạy đúng bằng tay |
-| **9** | Refactor, kiểm tra bảo mật cơ bản (CORS, validation, không lộ secrets), CI, README | [ ] CI xanh trên GitHub · [ ] chạy `audit-diff` trên toàn bộ dự án · [ ] người khác clone về chạy được theo README |
+| Task ID | Việc | Ước tính | Done khi |
+| :--- | :--- | :---: | :--- |
+| **P1-D07-T1** | Chốt API Contract + DB schema SQLite trong spec | 1.5h | Contract và schema đã review (AI phản biện + bạn sửa) |
+| **P1-D07-T2** | Pydantic models + tầng DB (đọc hiểu được SQL) + test tầng DB | 2h | Test CRUD ở tầng DB pass |
+| **P1-D07-T3** | Các endpoint CRUD + validation (`422`/`404`) | 2.5h | Gọi bằng `curl` đúng status code cho cả trường hợp lỗi |
+| **P1-D07-T4** | Filter theo `phase`/`status` + endpoint thống kê + đủ test | 2h | **≥ 10 pytest pass**, chạy được bằng `uv run` |
+| **P1-D08-T1** | Scaffold Vite + TS strict + API client có kiểu | 1.5h | `tsc --noEmit` không lỗi; gọi được `/health` |
+| **P1-D08-T2** | Danh sách task + bộ lọc + thanh tiến độ, đủ 3 trạng thái Loading/Empty/Error | 2.5h | Cả 3 trạng thái hiển thị đúng khi giả lập |
+| **P1-D08-T3** | Form tạo/sửa/xóa + hiển thị lỗi từ backend | 2h | Lỗi `422` hiện thông báo dễ hiểu trên UI |
+| **P1-D08-T4** | Kiểm thử thủ công 5 user flows + sửa lỗi | 2h | 5/5 flows chạy đúng (ghi lại trong spec) |
+| **P1-D09-T1** | Refactor + chạy `audit-diff` trên toàn dự án | 2h | Mọi phát hiện đã sửa hoặc ghi rõ lý do giữ lại |
+| **P1-D09-T2** | Kiểm tra bảo mật cơ bản: CORS, validation, không lộ secrets | 1.5h | Checklist bảo mật đã điền |
+| **P1-D09-T3** | GitHub Actions: `pytest` + `tsc --noEmit` mỗi lần push | 2h | **CI xanh trên GitHub** |
+| **P1-D09-T4** | Viết README + thử clone về thư mục mới và chạy | 1.5h | Chạy được chỉ bằng cách làm theo README |
 
 - **Tự kiểm tra:**
   1. Request "tạo task" đi qua những lớp nào, từ lúc click nút trên UI đến khi dữ liệu được ghi vào SQLite?
