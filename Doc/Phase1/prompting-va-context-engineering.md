@@ -1,0 +1,24 @@
+# Prompting và Context Engineering
+
+- **Prompt** là chỉ dẫn hoặc yêu cầu người dùng viết cho mô hình, ví dụ câu hỏi, mô tả nhiệm vụ, ví dụ mẫu.
+- **Context** là toàn bộ thông tin mô hình nhận được trong một lần gọi, gồm prompt, system prompt, lịch sử chat, tài liệu kèm theo và kết quả từ tool.
+- **Prompting** là cách thức viết và tinh chỉnh prompt nhằm giúp mô hình hiểu rõ yêu cầu và trả về kết quả đạt được mục tiêu đề ra.
+- **Context Engineering** là việc chọn lọc, sắp xếp và quản lý context để mô hình có đủ thông tin cần thiết, không thừa nhiễu.
+- Các kỹ thuật Prompting phổ biến:
+  - Zero-shot: Yêu cầu trực tiếp, không đưa ra ví dụ.
+  - Few-shot: Đưa ra một số ví dụ, rồi đưa ra nhiệm vụ
+  - Chain-of-thought: Yêu cầu mô hình suy luận từng bước.
+  - Gán vai trò
+  - Quy định đầu ra: Nêu rõ định dạng, độ dài, ngôn ngữ.
+- **Cấu trúc một yêu cầu tốt:** Role + Objective + Context + Constraints + Verification Criteria + Output Format
+  - **Role (Vai trò):** Mô hình đóng vai ai.
+  - **Objective (Mục tiêu):** Cần làm gì, để làm gì.
+  - **Context (Bối cảnh):** Thông tin nền mô hình cần biết.
+  - **Constraints (Ràng buộc):** Điều phải tuân theo hoặc cần tránh.
+  - **Verification Criteria (Tiêu chí kiểm chứng):** Thế nào là kết quả đạt yêu cầu, kiểm tra bằng cách nào.
+  - **Output Format (Định dạng đầu ra):** Dạng trình bày, độ dài, ngôn ngữ.
+- **Decomposition (chia nhỏ yêu cầu):** Tách việc lớn thành các nhiệm vụ con, làm và kiểm tra từng bước.
+  - Cách chia: tuần tự, song song, phân cấp.
+  - Nguyên tắc: mỗi bước có một mục tiêu, đầu ra rõ ràng và kiểm tra được.
+  - Ưu điểm: dễ kiểm soát, dễ tìm lỗi, hợp với việc phức tạp.
+  - Hạn chế: tốn thêm lượt gọi, lỗi bước đầu có thể lan sang bước sau.
